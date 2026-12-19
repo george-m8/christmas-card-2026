@@ -5,7 +5,7 @@ const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').mat
 // The three "heartfelt" card fillings. {THING} becomes their favourite thing.
 const MESSAGES = [
   'Hope your Christmas is full of {THING}, and not a sensible amount either, an unreasonable, structurally concerning amount.',
-  'We asked Santa to make your Christmas overflow with {THING}, he said that was a bit much, and we said so are you, and that\'s why we love you.',
+  'We\'ve had a word with the elves and every present under your tree has been quietly swapped for {THING}, no returns, you\'re welcome.',
   'May your Christmas be merry, your mince pies be warm, and your heart be so full of {THING} that scientists come to study you.',
 ];
 
