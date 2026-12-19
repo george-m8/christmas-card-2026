@@ -1,0 +1,224 @@
+/* Christmas card - sits on top of receipt-css */
+
+:root {
+  --xmas-red: #a8453f;
+  --xmas-green: #4c7353;
+  --xmas-gold: #c99a1c;
+  --leaf-ink: #3a3a3a;
+  --leaf-soft: #8a8a8a;
+}
+
+/* Keep the receipt vertically centred while it's short; as it grows it
+   pushes upwards, which is what makes the tree "move up" for the message. */
+.receipt-wrapper {
+  margin: auto 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Printer reveal ---------- */
+
+.print {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.printing,
+.printed {
+  opacity: 1;
+}
+
+.printed {
+  animation: printShake 0.15s ease-out;
+}
+
+@keyframes printShake {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-2px); }
+  75% { transform: translateY(1px); }
+}
+
+.tearing {
+  transition: max-height 0.5s ease, opacity 0.4s ease;
+  max-height: 0 !important;
+  opacity: 0;
+}
+
+/* ---------- ASCII order box ---------- */
+
+.ascii-box {
+  text-align: left;
+  margin-bottom: 25px;
+  white-space: nowrap;
+}
+
+.ascii-edge {
+  display: flex;
+  line-height: 1;
+  white-space: pre;
+}
+
+.ascii-fill {
+  flex: 1;
+  overflow: hidden;
+}
+
+.ascii-fill::before {
+  content: '------------------------------------------------------------------------------------------------------------';
+}
+
+.ascii-title {
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* Side walls sit under the centre of the "+" corners */
+.ascii-body {
+  margin: 0 0.5ch;
+  padding: 18px calc(1.5ch + 4px) 4px;
+  border-left: 1px solid var(--border-primary);
+  border-right: 1px solid var(--border-primary);
+  white-space: normal;
+}
+
+.ascii-body label {
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+
+.ascii-body input[type="text"] {
+  border: none;
+  border-bottom: 1px dashed var(--border-secondary);
+  background: transparent;
+  padding: 6px 2px;
+  margin-bottom: 18px;
+  font-size: 16px; /* stops iOS zooming in */
+}
+
+.ascii-body input[type="text"]:focus {
+  border: none;
+  border-bottom: 1px dashed var(--border-primary);
+}
+
+.form-error {
+  color: var(--xmas-red);
+  min-height: 1.5em;
+  margin: -8px 0 6px;
+}
+
+/* ---------- Tree ---------- */
+
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 18px;
+  line-height: 1.05;
+  margin: 10px 0 25px;
+  user-select: none;
+}
+
+.tree-row {
+  display: flex;
+  white-space: pre;
+}
+
+/* Every glyph gets exactly one character cell so odd symbols don't wreck the shape */
+.tree-row span {
+  display: inline-block;
+  width: 1ch;
+  text-align: center;
+}
+
+.leaf { color: var(--leaf-ink); }
+.leaf.soft { color: var(--leaf-soft); }
+.leaf.green { color: var(--xmas-green); }
+.edge { color: #222; }
+
+.sparkle {
+  color: #111;
+  font-weight: bold;
+}
+
+.light { color: #c8c8c8; transition: color 0.25s ease, text-shadow 0.25s ease; }
+.light.on.red { color: var(--xmas-red); text-shadow: 0 0 4px rgba(168, 69, 63, 0.45); }
+.light.on.green { color: var(--xmas-green); text-shadow: 0 0 4px rgba(76, 115, 83, 0.45); }
+.light.on.gold { color: var(--xmas-gold); text-shadow: 0 0 4px rgba(201, 154, 28, 0.5); }
+
+.star {
+  color: var(--xmas-gold);
+  font-weight: bold;
+  text-shadow: 0 0 6px rgba(201, 154, 28, 0.55);
+}
+
+.trunk { color: #555; }
+.ground { color: #aaa; }
+
+/* ---------- Greeting + message ---------- */
+
+.greeting {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 0;
+}
+
+.greeting-line {
+  font-size: var(--text-base);
+  letter-spacing: 4px;
+  color: var(--text-secondary);
+}
+
+.greeting-name {
+  font-size: 28px;
+  letter-spacing: 3px;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  border-top: 1px dashed var(--border-secondary);
+}
+
+.message-text {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 44ch;
+  margin: 0 auto;
+}
+
+.message-text strong {
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 3px;
+}
+
+.signoff-with {
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+.signoff-names {
+  font-weight: bold;
+  font-size: 18px;
+  margin: 4px 0 0;
+}
+
+.signoff-xo {
+  color: var(--xmas-red);
+  letter-spacing: 4px;
+  margin-top: 0;
+}
+
+@media (max-width: 480px) {
+  .tree { font-size: 15px; }
+  .greeting-name { font-size: 22px; }
+  .message-text { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .printed { animation: none; }
+  .tearing { transition: none; }
+}

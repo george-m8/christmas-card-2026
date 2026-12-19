@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Christmas Card For You</title>
+  <meta name="description" content="A very official Christmas card from George & Lucy.">
+  <meta property="og:title" content="A Christmas Card For You">
+  <meta property="og:description" content="A very official Christmas card from George & Lucy. Print yours.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+
+  <link rel="stylesheet" href="receipt-css/text.css">
+  <link rel="stylesheet" href="receipt-css/layout.css">
+  <link rel="stylesheet" href="receipt-css/inputs.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script defer src="card.js"></script>
+</head>
+<body>
+
+  <main class="receipt-wrapper">
+    <header class="receipt-header print">
+      <h1>Christmas Card Terminal</h1>
+      <p class="small-text">north pole branch &middot; till no. 25</p>
+    </header>
+
+    <!-- Step 1: who is this card for? -->
+    <section class="receipt-section" id="intake">
+      <form id="card-form" class="print" autocomplete="off" novalidate>
+        <div class="ascii-box">
+          <div class="ascii-edge" aria-hidden="true"><span>+-[ </span><span class="ascii-title">CARD ORDER</span><span> ]</span><span class="ascii-fill"></span><span>+</span></div>
+          <div class="ascii-body">
+            <label for="name">&gt; your name</label>
+            <input type="text" id="name" name="name" maxlength="40" placeholder="e.g. Chris" required>
+
+            <label for="thing">&gt; your favourite thing</label>
+            <input type="text" id="thing" name="thing" maxlength="60" placeholder="e.g. cheese" required>
+
+            <p class="form-error small-text" id="form-error" role="alert"></p>
+          </div>
+          <div class="ascii-edge" aria-hidden="true"><span>+</span><span class="ascii-fill"></span><span>+</span></div>
+        </div>
+
+        <button type="submit" class="btn-box">[ print my card ]</button>
+      </form>
+    </section>
+
+    <!-- Step 2: the tree and greeting -->
+    <section class="receipt-section card" id="card" hidden>
+      <div class="tree" id="tree" aria-hidden="true"></div>
+      <h2 class="greeting print" id="greeting">
+        <span class="greeting-line">Merry Christmas</span>
+        <span class="greeting-name" id="greeting-name"></span>
+      </h2>
+    </section>
+
+    <!-- Step 3: the very sincere message -->
+    <section class="receipt-section message" id="message" hidden>
+      <div class="section-title print">*~*~ a message ~*~*</div>
+      <p class="message-text print" id="message-text"></p>
+    </section>
+
+    <footer class="receipt-footer print" id="signoff" hidden>
+      <p class="signoff-with">With Love,</p>
+      <p class="signoff-names">George &amp; Lucy</p>
+      <p class="signoff-xo">xoxo</p>
+    </footer>
+  </main>
+
+</body>
+</html>

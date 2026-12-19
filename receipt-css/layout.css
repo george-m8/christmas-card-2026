@@ -1,0 +1,248 @@
+/* Receipt-Style Layout Toolkit
+   Provides containers, sections, and layout utilities for receipt-themed designs */
+
+:root {
+  /* Spacing */
+  --spacing-xs: 5px;
+  --spacing-sm: 10px;
+  --spacing-md: 20px;
+  --spacing-lg: 30px;
+  --spacing-xl: 40px;
+  
+  /* Container Widths */
+  --container-sm: 600px;
+  --container-md: 720px;
+  --container-lg: 960px;
+  
+  /* Colors */
+  --bg-page: #e8e8e8;
+  --bg-paper: #fff;
+  --bg-light: #fafafa;
+  --border-primary: #333;
+  --border-secondary: #999;
+  --border-light: #ccc;
+  
+  /* Borders */
+  --border-solid: 1px solid;
+  --border-solid-thick: 3px solid;
+  --border-dashed: 1px dashed;
+  --border-dashed-thick: 2px dashed;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page Layout */
+body {
+  background: var(--bg-page);
+  font-family: 'Courier New', Courier, monospace;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Receipt Container */
+.receipt-wrapper {
+  background: var(--bg-paper);
+  width: 100%;
+  max-width: var(--container-sm);
+  padding: 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-left: var(--border-dashed) var(--border-secondary);
+  border-right: var(--border-dashed) var(--border-secondary);
+  position: relative;
+  transition: max-width 0.4s ease;
+}
+
+.receipt-wrapper-wide {
+  max-width: var(--container-md);
+}
+
+.receipt-wrapper-full {
+  max-width: var(--container-lg);
+}
+
+/* Header with Hash Borders */
+.receipt-header {
+  text-align: center;
+  border-top: var(--border-solid-thick) var(--border-primary);
+  border-bottom: var(--border-dashed) var(--border-secondary);
+  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-md) var(--spacing-lg);
+}
+
+.receipt-header::before {
+  content: '###############################################';
+  display: block;
+  font-size: 10px;
+  letter-spacing: -1px;
+  color: var(--border-primary);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+/* Footer with Hash Borders */
+.receipt-footer {
+  border-top: var(--border-dashed) var(--border-secondary);
+  border-bottom: var(--border-solid-thick) var(--border-primary);
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg) var(--spacing-lg);
+  text-align: center;
+}
+
+.receipt-footer::after {
+  content: '###############################################';
+  display: block;
+  font-size: 10px;
+  letter-spacing: -1px;
+  color: var(--border-primary);
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+/* Content Sections */
+.receipt-section {
+  padding: var(--spacing-lg);
+  text-align: center;
+}
+
+.receipt-content {
+  padding: var(--spacing-lg);
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Horizontal Rule */
+hr {
+  border: none;
+  border-top: var(--border-dashed) var(--border-light);
+  margin: var(--spacing-lg) 0;
+}
+
+/* Output/Display Box */
+.output-box {
+  text-align: center;
+  padding: var(--spacing-md);
+  background: var(--bg-light);
+  border: var(--border-dashed) var(--border-secondary);
+  margin: var(--spacing-md) 0;
+}
+
+/* Layout Utilities */
+.vertical-flex {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.horizontal-flex {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+/* Spacing Utilities */
+.gap-xs { gap: var(--spacing-xs); }
+.gap-sm { gap: var(--spacing-sm); }
+.gap-md { gap: var(--spacing-md); }
+.gap-lg { gap: var(--spacing-lg); }
+.gap-xl { gap: var(--spacing-xl); }
+
+.p-xs { padding: var(--spacing-xs); }
+.p-sm { padding: var(--spacing-sm); }
+.p-md { padding: var(--spacing-md); }
+.p-lg { padding: var(--spacing-lg); }
+.p-xl { padding: var(--spacing-xl); }
+
+.m-xs { margin: var(--spacing-xs); }
+.m-sm { margin: var(--spacing-sm); }
+.m-md { margin: var(--spacing-md); }
+.m-lg { margin: var(--spacing-lg); }
+.m-xl { margin: var(--spacing-xl); }
+
+/* Responsive Utilities */
+.responsive-inline {
+  display: inline-block;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+  .receipt-wrapper {
+    padding: 1.5rem;
+  }
+  
+  .receipt-header,
+  .receipt-footer {
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+  }
+  
+  .receipt-section,
+  .receipt-content {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+  
+  .receipt-wrapper {
+    padding: 1rem;
+    border-left: none;
+    border-right: none;
+  }
+  
+  .receipt-header,
+  .receipt-footer {
+    padding-left: var(--spacing-sm);
+    padding-right: var(--spacing-sm);
+  }
+  
+  .receipt-section,
+  .receipt-content {
+    padding: var(--spacing-sm);
+  }
+  
+  .responsive-inline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  
+  .receipt-header::before,
+  .receipt-footer::after {
+    font-size: 8px;
+  }
+}

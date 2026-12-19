@@ -1,0 +1,143 @@
+/* Receipt-Style Typography Toolkit
+   Provides CSS variables and text styles for receipt-themed designs */
+
+:root {
+  /* Font Family */
+  --receipt-font: 'Courier New', Courier, monospace;
+  
+  /* Font Sizes */
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 24px;
+  
+  /* Font Weights */
+  --weight-normal: normal;
+  --weight-bold: bold;
+  --weight-black: 900;
+  
+  /* Colors */
+  --text-primary: #333;
+  --text-secondary: #666;
+  --text-light: #999;
+  --text-link: #333;
+  --text-link-hover: #000;
+  
+  /* Letter Spacing */
+  --letter-tight: -1px;
+  --letter-normal: 0;
+  --letter-wide: 1px;
+  --letter-wider: 2px;
+}
+
+/* Base Typography */
+body {
+  font-family: var(--receipt-font);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--receipt-font);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-wider);
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: var(--text-2xl);
+  letter-spacing: 3px;
+}
+
+h2 {
+  font-size: var(--text-xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
+}
+
+h4, h5, h6 {
+  font-size: var(--text-base);
+}
+
+/* Paragraphs */
+p {
+  margin: 10px 0;
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+/* Links */
+a {
+  color: var(--text-link);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+a:hover {
+  color: var(--text-link-hover);
+  font-weight: var(--weight-bold);
+  text-decoration-thickness: 2px;
+}
+
+/* Strong/Bold */
+strong, b {
+  font-weight: var(--weight-bold);
+}
+
+/* Code */
+code {
+  font-family: var(--receipt-font);
+  background: #fff;
+  padding: 2px 6px;
+  border: 1px dashed #ccc;
+  font-size: var(--text-sm);
+}
+
+/* Utility Text Classes */
+.text-xs { font-size: var(--text-xs); }
+.text-sm { font-size: var(--text-sm); }
+.text-base { font-size: var(--text-base); }
+.text-lg { font-size: var(--text-lg); }
+.text-xl { font-size: var(--text-xl); }
+.text-2xl { font-size: var(--text-2xl); }
+
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-light { color: var(--text-light); }
+
+.text-uppercase { text-transform: uppercase; }
+.text-lowercase { text-transform: lowercase; }
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-bold { font-weight: var(--weight-bold); }
+.text-black { font-weight: var(--weight-black); }
+
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+.letter-wide { letter-spacing: var(--letter-wide); }
+.letter-wider { letter-spacing: var(--letter-wider); }
+
+/* Small descriptive text */
+.small-text {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+/* Light text for less important content */
+.light-text {
+  color: var(--text-light);
+}
