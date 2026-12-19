@@ -21,21 +21,20 @@
 
   <main class="receipt-wrapper">
     <header class="receipt-header print">
-      <h1>Christmas Card Terminal</h1>
-      <p class="small-text">north pole branch &middot; till no. 25</p>
+      <h1 class="title">RfiD ChRIStMAS</h1>
     </header>
 
     <!-- Step 1: who is this card for? -->
     <section class="receipt-section" id="intake">
       <form id="card-form" class="print" autocomplete="off" novalidate>
         <div class="ascii-box">
-          <div class="ascii-edge" aria-hidden="true"><span>+-[ </span><span class="ascii-title">CARD ORDER</span><span> ]</span><span class="ascii-fill"></span><span>+</span></div>
+          <div class="ascii-edge" aria-hidden="true"><span>+-[ </span><span class="ascii-title">INPUT</span><span> ]</span><span class="ascii-fill"></span><span>+</span></div>
           <div class="ascii-body">
             <label for="name">&gt; your name</label>
-            <input type="text" id="name" name="name" maxlength="40" placeholder="e.g. Chris" required>
+            <input type="text" id="name" name="name" maxlength="40" required>
 
             <label for="thing">&gt; your favourite thing</label>
-            <input type="text" id="thing" name="thing" maxlength="60" placeholder="e.g. cheese" required>
+            <input type="text" id="thing" name="thing" maxlength="60" required>
 
             <p class="form-error small-text" id="form-error" role="alert"></p>
           </div>

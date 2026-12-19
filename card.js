@@ -4,9 +4,9 @@ const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').mat
 
 // The three "heartfelt" card fillings. {THING} becomes their favourite thing.
 const MESSAGES = [
-  'Hope your Christmas is full of {THING}. Not a little bit of {THING}. An unreasonable, structurally concerning amount of {THING}. {THING} in the stocking, {THING} on the table, {THING} as far as the eye can see. You deserve nothing less.',
-  'We wrote to Santa and asked for one thing: that your Christmas be absolutely overflowing with {THING}. He said that was "a bit much". We said you ARE a bit much, and that is exactly why we love you.',
-  'May your Christmas be merry, your mince pies be warm, and your heart be so full of {THING} that scientists come to study you. Glowing reports only. Literally, you will be glowing.',
+  'Hope your Christmas is full of {THING}, and not a sensible amount either, an unreasonable, structurally concerning amount.',
+  'We asked Santa to make your Christmas overflow with {THING}, he said that was a bit much, and we said so are you, and that\'s why we love you.',
+  'May your Christmas be merry, your mince pies be warm, and your heart be so full of {THING} that scientists come to study you.',
 ];
 
 // Glyph pools for the tree: letters, numbers and assorted nonsense.
